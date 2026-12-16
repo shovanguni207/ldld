@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rose of a hundred languages</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="rose.css">
+</head>
+<body>
+<canvas id="gl" aria-label="A 3D rose growing, closing into a pink bud and blooming, its petals printed with I love you in 100 languages"></canvas>
+<div class="ui">
+  <header class="top">
+    <div><span class="eyebrow">Rose of a hundred languages</span><h1>I love you</h1></div>
+    <nav class="ctrl" aria-label="Playback">
+      <div class="chips" role="group" aria-label="Stage">
+        <button type="button" data-seek="0" aria-pressed="true">Petals</button>
+        <button type="button" data-seek="11" aria-pressed="false">Bud</button>
+        <button type="button" data-seek="12" aria-pressed="false">Bloom</button>
+      </div>
+      <button type="button" id="replay">Replay</button>
+    </nav>
+  </header>
+  <footer class="tick" id="tick" aria-live="polite">
+    <div class="count"><b id="n">1</b> / 100</div>
+    <div class="lang" id="lang">English</div>
+    <div class="phrase" id="phrase">I love you</div>
+  </footer>
+</div>
+<div id="loader"><p>Gathering a hundred ways to say it</p></div>
+<script src="rose.js"></script>
+</body>
+</html>
