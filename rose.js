@@ -1,29 +1,16 @@
 (() => {
 'use strict';
+/* first 20 = final petal languages, in the order the petals open; last 12 only appear in the mix */
 const LANGS = [
 ['English','I love you'],['Nepali','म तिमीलाई माया गर्छु'],['Hindi','मुझे तुमसे प्यार है'],['Spanish','Te amo'],['French',"Je t'aime"],
-['German','Ich liebe dich'],['Italian','Ti amo'],['Portuguese','Eu te amo'],['Russian','Я тебя люблю'],['Japanese','愛してる'],
-['Mandarin','我爱你'],['Korean','사랑해'],['Arabic','أحبك'],['Turkish','Seni seviyorum'],['Greek',"Σ' αγαπώ"],
-['Dutch','Ik hou van jou'],['Swedish','Jag älskar dig'],['Norwegian','Jeg elsker deg'],['Danish','Jeg elsker dig'],['Finnish','Minä rakastan sinua'],
-['Polish','Kocham cię'],['Czech','Miluji tě'],['Slovak','Ľúbim ťa'],['Hungarian','Szeretlek'],['Romanian','Te iubesc'],
-['Bulgarian','Обичам те'],['Serbian','Волим те'],['Croatian','Volim te'],['Slovenian','Ljubim te'],['Ukrainian','Я тебе кохаю'],
-['Belarusian','Я цябе кахаю'],['Lithuanian','Aš tave myliu'],['Latvian','Es tevi mīlu'],['Estonian','Ma armastan sind'],['Icelandic','Ég elska þig'],
-['Irish','Tá grá agam duit'],['Scottish Gaelic','Tha gaol agam ort'],['Welsh',"Rwy'n dy garu di"],['Breton','Da garout a ran'],['Basque','Maite zaitut'],
-['Catalan',"T'estimo"],['Galician','Quérote'],['Maltese','Inħobbok'],['Albanian','Të dua'],['Macedonian','Те сакам'],
-['Luxembourgish','Ech hunn dech gär'],['Hebrew','אני אוהב אותך'],['Persian','دوستت دارم'],['Urdu','مجھے تم سے محبت ہے'],['Bengali','আমি তোমাকে ভালোবাসি'],
-['Punjabi','ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ'],['Gujarati','હું તને પ્રેમ કરું છું'],['Marathi','मी तुझ्यावर प्रेम करतो'],['Tamil','நான் உன்னை காதலிக்கிறேன்'],['Telugu','నేను నిన్ను ప్రేమిస్తున్నాను'],
-['Kannada','ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ'],['Malayalam','ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു'],['Sinhala','මම ඔබට ආදරෙයි'],['Thai','ฉันรักเธอ'],['Vietnamese','Anh yêu em'],
-['Khmer','ខ្ញុំស្រលាញ់អ្នក'],['Lao','ຂ້ອຍຮັກເຈົ້າ'],['Burmese','မင်းကို ချစ်တယ်'],['Indonesian','Aku cinta kamu'],['Malay','Saya cintakan awak'],
-['Tagalog','Mahal kita'],['Mongolian','Би чамд хайртай'],['Kazakh','Мен сені жақсы көремін'],['Uzbek','Men seni sevaman'],['Azerbaijani','Mən səni sevirəm'],
-['Georgian','მიყვარხარ'],['Armenian','Ես քեզ սիրում եմ'],['Kurdish','Ez ji te hez dikim'],['Pashto','زه تا سره مینه کوم'],['Amharic','እወድሃለሁ'],
-['Swahili','Nakupenda'],['Zulu','Ngiyakuthanda'],['Xhosa','Ndiyakuthanda'],['Afrikaans','Ek is lief vir jou'],['Yoruba','Mo nifẹ rẹ'],
-['Igbo',"A hụrụ m gị n'anya"],['Hausa','Ina son ka'],['Somali','Waan ku jeclahay'],['Shona','Ndinokuda'],['Malagasy','Tiako ianao'],
-['Hawaiian','Aloha au iā ʻoe'],['Māori','Aroha ahau ki a koe'],['Samoan','Ou te alofa ia te oe'],['Tongan',"'Oku ou 'ofa 'iate koe"],['Fijian','Au domoni iko'],
-['Esperanto','Mi amas vin'],['Latin','Amo te'],['Quechua','Munakuyki'],['Guaraní','Rohayhu'],['Haitian Creole','Mwen renmen ou'],
-['Yiddish','איך האב דיך ליב'],['Cantonese','我愛你'],['Sanskrit','अहं त्वां प्रेम करोमि'],['Uyghur','مەن سېنى ياخشى كۆرىمەن'],['Tatar','Мин сине яратам']
+['Japanese','愛してる'],['Mandarin','我爱你'],['Korean','사랑해'],['Arabic','أحبك'],['Russian','Я тебя люблю'],
+['Greek',"Σ' αγαπώ"],['Thai','ฉันรักเธอ'],['Bengali','আমি তোমাকে ভালোবাসি'],['Tamil','நான் உன்னை காதலிக்கிறேன்'],['Hebrew','אני אוהב אותך'],
+['Turkish','Seni seviyorum'],['Swahili','Nakupenda'],['Georgian','მიყვარხარ'],['Armenian','Ես քեզ սիրում եմ'],['Italian','Ti amo'],
+['German','Ich liebe dich'],['Portuguese','Eu te amo'],['Vietnamese','Anh yêu em'],['Persian','دوستت دارم'],['Urdu','مجھے تم سے محبت ہے'],
+['Amharic','እወድሃለሁ'],['Khmer','ខ្ញុំស្រលាញ់អ្នក'],['Telugu','నేను నిన్ను ప్రేమిస్తున్నాను'],['Hawaiian','Aloha au iā ʻoe'],['Welsh',"Rwy'n dy garu di"],
+['Finnish','Minä rakastan sinua'],['Yoruba','Mo nifẹ rẹ']
 ];
-if (LANGS.length !== 100) console.warn('expected 100 languages, got', LANGS.length);
-
+const NPET = 20, NPH = LANGS.length; // 32 phrases in the atlas
 const $ = s => document.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const clamp = (x,a,b) => Math.min(Math.max(x,a),b);
@@ -85,142 +72,165 @@ const M = {
 };
 
 /* ---------------- shaders ---------------- */
-const VS_PETAL = `#version 300 es
-precision highp float;
-layout(location=0) in vec2 aUV;
-layout(location=1) in vec4 iA; // phi, r0, y0, ring
-layout(location=2) in vec4 iB; // L, W, delay, layer
-layout(location=3) in vec4 iC; // spread pose a0,k,cup, shape(0 petal,1 sepal,2 leaf)
-layout(location=4) in vec4 iD; // bud pose a0,k,cup, twist (leaf: x offset)
-layout(location=5) in vec4 iE; // bloom pose a0,k,cup, ripple
-uniform mat4 uVP; uniform vec3 uHead; uniform float uTime, uBud, uBloom;
-out vec3 vW; out vec3 vN; out vec2 vUV; out vec3 vInfo; flat out float vLayer;
-vec4 A,B,C,D,E; float gA0,gK,gCup,gRip,gWm,gTw,gG,gShape;
+// Every rose part (petal, sepal, leaf) is a row of 5 RGBA32F texels in uPart:
+// A: phi, r0, y0, ring | B: L, W, tOpen, shape | C: bud a0,k,cup,twist | D: bloom a0,k,cup,ripple | E: xoff, language, formDelay, -
+const COMMON = `
+uniform sampler2D uPart; uniform float uTime; uniform vec3 uHead;
+vec4 A,B,C,D,E; float gA0,gK,gCup,gRip,gWm,gTw,gShape,gSF;
+void loadPart(int p){
+  A=texelFetch(uPart,ivec2(0,p),0); B=texelFetch(uPart,ivec2(1,p),0); C=texelFetch(uPart,ivec2(2,p),0);
+  D=texelFetch(uPart,ivec2(3,p),0); E=texelFetch(uPart,ivec2(4,p),0);
+  gShape=B.w;
+  float x=clamp((uTime-B.z)/2.4,0.,1.); gSF=x*x*(3.-2.*x);
+  gA0=mix(C.x,D.x,gSF)+.03*sin(uTime*.9+A.x*2.)*gSF; gK=mix(C.y,D.y,gSF); gCup=mix(C.z,D.z,gSF);
+  gRip=D.w*gSF; bool pet=gShape<.5; gWm=pet?mix(.64,1.,gSF):1.; gTw=pet?C.w*(1.-gSF):0.;
+}
 float wprof(float v){
-  v = clamp(v,0.,1.);
-  if (gShape < .5){ float s = max(sin(3.14159265*pow(v,1.35)),0.); return pow(s,.45)*(.25+.75*smoothstep(0.,.5,v)); }
-  if (gShape < 1.5){ return pow(1.-v,.85)*smoothstep(0.,.1,v); }
-  float s = max(sin(3.14159265*pow(v,.8)),0.); return pow(s,.85);
+  v=clamp(v,0.,1.);
+  if(gShape<.5){ float s=max(sin(3.14159265*pow(v,1.35)),0.); return pow(s,.45)*(.25+.75*smoothstep(0.,.5,v)); }
+  if(gShape<1.5){ return pow(1.-v,.85)*smoothstep(0.,.1,v); }
+  float s=max(sin(3.14159265*pow(v,.8)),0.); return pow(s,.85);
 }
-vec3 surf(vec2 uv, float wmin){
-  float u = uv.x, v = clamp(uv.y,0.,1.);
-  float w = max(wprof(v), wmin) * B.y * gWm * gG;
-  float x = u*w;
-  float th = gA0 + gK*v;
-  float Ls = B.x*gG, pr, py;
-  if (abs(gK) < 1e-3){ pr = Ls*sin(gA0)*v; py = Ls*cos(gA0)*v; }
-  else { pr = Ls*(cos(gA0)-cos(th))/gK; py = Ls*(sin(th)-sin(gA0))/gK; }
-  vec2 nrm = vec2(cos(th), -sin(th));
-  float off = -gCup*x*x;
-  off += gRip*.07*pow(abs(u),2.5)*pow(v,1.5)*sin(v*8.+u*3.+A.x*5.)*gG;
-  float rr = A.y + pr + nrm.x*off;
-  float up = A.z + py + nrm.y*off;
-  float ang = A.x + gTw*v;
-  vec3 R = vec3(cos(ang),0.,sin(ang)); vec3 T = vec3(sin(ang),0.,-cos(ang));
-  return R*rr + T*x + vec3(0.,up,0.);
-}
+vec3 surf(vec2 uv,float wmin){
+  float u=uv.x, v=clamp(uv.y,0.,1.);
+  float w=max(wprof(v),wmin)*B.y*gWm;
+  float x=u*w;
+  float th=gA0+gK*v, Ls=B.x, pr, py;
+  if(abs(gK)<1e-3){ pr=Ls*sin(gA0)*v; py=Ls*cos(gA0)*v; }
+  else { pr=Ls*(cos(gA0)-cos(th))/gK; py=Ls*(sin(th)-sin(gA0))/gK; }
+  vec2 nrm=vec2(cos(th),-sin(th));
+  float off=-gCup*x*x + gRip*.07*pow(abs(u),2.5)*pow(v,1.5)*sin(v*8.+u*3.+A.x*5.);
+  float rr=A.y+pr+nrm.x*off, up=A.z+py+nrm.y*off, ang=A.x+gTw*v;
+  vec3 R=vec3(cos(ang),0.,sin(ang)), T=vec3(sin(ang),0.,-cos(ang));
+  return R*rr+T*x+vec3(0.,up,0.);
+}`;
+
+const VS_BACK = `#version 300 es
+precision highp float; precision highp sampler2D;
+layout(location=0) in vec2 aUV;
+uniform mat4 uVP;
+${COMMON}
+out vec3 vW; out vec3 vN; out vec2 vUV; flat out float vF0; flat out float vShape;
 void main(){
-  A=iA; B=iB; C=iC; D=iD; E=iE; gShape = C.w;
-  float g = clamp((uTime-B.z)/1.7,0.,1.); gG = 1.-pow(1.-g,3.);
-  if (gG < .002){ gl_Position = vec4(2.,2.,2.,1.); return; }
-  float rn = A.w/4.;
-  float sB = clamp((uBud - rn*.38)/.62,0.,1.); sB = sB*sB*(3.-2.*sB);
-  float sF = clamp((uBloom - (1.-rn)*.45)/.55,0.,1.); sF = sF*sF*(3.-2.*sF);
-  vec3 P = mix(mix(C.xyz,D.xyz,sB),E.xyz,sF);
-  gA0 = P.x + .03*sin(uTime*.9 + A.x*2.)*sF; gK = P.y; gCup = P.z;
-  gRip = E.w*sF;
-  bool petal = gShape < .5;
-  gWm = petal ? mix(mix(1.,.64,sB),1.,sF) : 1.;
-  gTw = petal ? D.w*sB*(1.-sF) : 0.;
-  vec3 p = surf(aUV,0.);
-  if (gShape < 1.5) p += uHead; else p += vec3(D.w,0.,0.);
-  const float e = .03;
-  bool top = aUV.y > .96;
-  vec3 p0 = surf(aUV,.05), pu = surf(aUV+vec2(e,0.),.05), pv = surf(vec2(aUV.x, aUV.y + (top?-e:e)),.05);
-  vec3 n = cross(pu-p0, pv-p0); if (top) n = -n;
-  vN = length(n) > 1e-9 ? normalize(n) : vec3(0.,1.,0.);
-  vW = p; vUV = aUV; vInfo = vec3(A.w, gShape, sF); vLayer = B.w;
-  gl_Position = uVP*vec4(p,1.);
+  loadPart(gl_InstanceID);
+  vec3 P=surf(aUV,0.); vec3 off = gShape<1.5 ? uHead : vec3(E.x,0.,0.);
+  bool top=aUV.y>.96; float e=.03;
+  vec3 p0=surf(aUV,.05), pu=surf(aUV+vec2(e,0.),.05), pv=surf(vec2(aUV.x,aUV.y+(top?-e:e)),.05);
+  vec3 n=cross(pu-p0,pv-p0); if(top) n=-n;
+  vN=length(n)>1e-9?normalize(n):vec3(0.,1.,0.);
+  vW=P+off; vUV=aUV; vF0=E.z; vShape=gShape;
+  gl_Position=uVP*vec4(vW,1.);
 }`;
-
-const SHADE = `
-vec3 shade(vec3 alb, vec3 N, vec3 V, float ao, float spec, float trans){
-  vec3 L1=normalize(vec3(.5,.9,.6)), L2=normalize(vec3(-.8,.25,.45)), L3=normalize(vec3(.1,.35,-1.));
-  vec3 C1=vec3(1.,.93,.88)*1.05, C2=vec3(.75,.35,1.)*.55, C3=vec3(1.,.45,.7)*.9;
-  float d1=dot(N,L1)*.5+.5, d2=dot(N,L2)*.5+.5, d3=dot(N,L3)*.5+.5;
-  vec3 diff = C1*d1*d1 + C2*d2*d2 + C3*d3*d3*.6;
-  vec3 tr = C1*pow(max(-dot(N,L1),0.),1.5) + C3*pow(max(-dot(N,L3),0.),1.5);
-  vec3 H = normalize(L1+V);
-  float sp = pow(max(dot(N,H),0.),48.)*.22*spec;
-  float rim = pow(1.-max(dot(N,V),0.),3.);
-  vec3 c = alb*(vec3(.22,.09,.16)+diff*.8)*ao + alb*tr*trans + vec3(1.,.9,.95)*sp + vec3(1.,.4,.68)*rim*.28*ao;
-  return 1.-exp(-c*1.5);
-}`;
-
-const FS_PETAL = `#version 300 es
-precision highp float; precision highp sampler2DArray;
-in vec3 vW; in vec3 vN; in vec2 vUV; in vec3 vInfo; flat in float vLayer;
-uniform vec3 uCam; uniform sampler2DArray uTex;
-out vec4 o;
-${SHADE}
+const FS_BACK = `#version 300 es
+precision highp float;
+in vec3 vW; in vec3 vN; in vec2 vUV; flat in float vF0; flat in float vShape;
+uniform vec3 uCam; uniform float uTime; out vec4 o;
+float h3(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 void main(){
-  vec3 N = normalize(vN), V = normalize(uCam - vW);
-  bool inside = dot(N,V) < 0.; if (inside) N = -N;
-  float u = vUV.x, v = vUV.y, ring = vInfo.x, shape = vInfo.y, rn = ring/4.;
-  vec3 alb; float ao, txt = 0., glow = 0.;
-  if (shape < .5){
-    vec3 deep = vec3(.80,.08,.34), mid = vec3(1.,.32,.60), light = vec3(1.,.66,.80), pale = vec3(1.,.86,.91);
-    alb = mix(pale, mix(mid,deep,(1.-rn)*.55), smoothstep(0.,.35,v));
-    alb = mix(alb, light, smoothstep(.78,1.,v)*.55);
-    alb = mix(alb, light, smoothstep(.78,1.,abs(u))*.5);
-    if (!inside) alb = mix(alb, light, .4);
-    float vein = sin(u*38. + sin(v*6.)*1.5)*.5+.5;
-    alb *= 1. - .07*smoothstep(.6,1.,vein)*(1.-v*.5);
-    float s = inside ? .5-.5*u : .5+.5*u, t = 1.-v;
-    txt = texture(uTex, vec3(s,t,vLayer)).a;
-    float sh = texture(uTex, vec3(s+.006,t+.005,vLayer)).a;
-    glow = textureLod(uTex, vec3(s,t,vLayer), 3.5).a;
-    alb = mix(alb, vec3(.42,.02,.18), sh*.35*(1.-txt));
-    alb += vec3(1.,.8,.9)*glow*.1;
-    alb = mix(alb, vec3(1.,.96,.98), txt*(inside?.95:.82));
-    ao = inside ? mix(.35,1.,smoothstep(0.,.7,v))*mix(.75,1.,rn) : mix(.7,1.,smoothstep(0.,.4,v));
-    o = vec4(shade(alb,N,V,ao,1.-txt*.8,.6),1.);
-  } else {
-    vec3 gA = vec3(.10,.30,.15), gB = vec3(.32,.62,.30);
-    alb = mix(gA,gB,smoothstep(0.,1.,v)*.8 + (inside?0.:.1));
-    alb = mix(alb, vec3(.55,.8,.5), smoothstep(.06,0.,abs(u))*.5);
-    alb *= .94 + .06*sin((v*10.+abs(u)*4.)*3.);
-    if (shape < 1.5) alb = mix(alb*.9, vec3(.55,.2,.25), smoothstep(.6,1.,v)*.4);
-    ao = mix(.5,1.,smoothstep(0.,.4,v));
-    o = vec4(shade(alb,N,V,ao,.6,.35),1.);
-  }
+  float pr=clamp((uTime-vF0)/1.8,0.,1.);
+  if(h3(floor(vW*34.))>pr) discard;
+  vec3 N=normalize(vN), V=normalize(uCam-vW);
+  bool inside=dot(N,V)<0.; if(inside) N=-N;
+  float d=dot(N,normalize(vec3(.5,.9,.6)))*.5+.5, rim=pow(1.-max(dot(N,V),0.),2.5);
+  vec3 col;
+  if(vShape<.5){
+    col=(inside?vec3(.28,.05,.16):vec3(.21,.045,.14))*(.35+.9*d*d);
+    col+=vec3(1.,.22,.52)*rim*.5*(inside?.7:1.);
+    col+=vec3(1.,.3,.6)*(smoothstep(.86,1.,abs(vUV.x))*.18+smoothstep(.93,1.,vUV.y)*.15);
+  } else col=vec3(.03,.11,.06)*(.4+d)+vec3(.2,.9,.5)*rim*.25;
+  o=vec4(col,1.);
 }`;
 
-const VS_STEM = `#version 300 es
+const STEM_R = `float stemR(float s){ return .055*(1.-.25*s)+.11*sin(clamp((s-.93)/.07,0.,1.)*1.5707963); }`;
+const VS_STEMB = `#version 300 es
 precision highp float;
 layout(location=0) in vec2 aSA;
-uniform mat4 uVP; uniform float uGrow, uH;
+uniform mat4 uVP; uniform float uH;
 out vec3 vN; out vec3 vW; out float vS;
+${STEM_R}
 void main(){
-  float s = aSA.x, sp = s*uGrow;
-  vec3 c = vec3(.3*sin(1.5707963*sp), uH*sp, 0.);
-  float r = .05*(1.-.25*s) + .11*sin(clamp((s-.93)/.07,0.,1.)*1.5707963);
-  r *= 1. - smoothstep(.985,1.,s);
-  vec3 d = vec3(cos(aSA.y),0.,sin(aSA.y));
-  vec3 p = c + d*r;
-  vN = d; vW = p; vS = s;
-  gl_Position = uVP*vec4(p,1.);
+  float s=aSA.x; vec3 c=vec3(.3*sin(1.5707963*s),uH*s,0.);
+  float r=stemR(s)*(1.-smoothstep(.985,1.,s)); vec3 d=vec3(cos(aSA.y),0.,sin(aSA.y));
+  vW=c+d*r; vN=d; vS=s; gl_Position=uVP*vec4(vW,1.);
 }`;
-const FS_STEM = `#version 300 es
+const FS_STEMB = `#version 300 es
 precision highp float;
-in vec3 vN; in vec3 vW; in float vS; uniform vec3 uCam; out vec4 o;
-${SHADE}
+in vec3 vN; in vec3 vW; in float vS; uniform vec3 uCam; uniform float uTime; out vec4 o;
 void main(){
-  vec3 alb = mix(vec3(.08,.24,.12), vec3(.28,.55,.26), smoothstep(0.,1.,vS)*.7 + .1);
-  alb = mix(alb, vec3(.45,.2,.22), smoothstep(.0,.25,.12 - vS)*.0);
-  o = vec4(shade(alb, normalize(vN), normalize(uCam - vW), mix(.45,1.,smoothstep(0.,.3,vS)), .5, .2), 1.);
+  if(vS>(uTime-.2)/2.6) discard;
+  vec3 N=normalize(vN), V=normalize(uCam-vW);
+  float d=dot(N,normalize(vec3(.5,.9,.6)))*.5+.5, rim=pow(1.-max(dot(N,V),0.),2.5);
+  o=vec4(vec3(.03,.11,.06)*(.4+d)+vec3(.2,.9,.5)*rim*.25,1.);
 }`;
 
+const VS_WORD = `#version 300 es
+precision highp float; precision highp sampler2D;
+layout(location=0) in vec2 aC;
+layout(location=1) in vec4 iW0; // part (99 = stem), u, v, side
+layout(location=2) in vec4 iW1; // halfW, halfH, seed, delay
+uniform mat4 uVP; uniform vec3 uCam; uniform float uFocus, uH;
+${COMMON}
+${STEM_R}
+out vec2 vTex; out vec3 vCol; out float vAl;
+float hs(float x){ return fract(sin(x*127.1)*43758.5453); }
+void main(){
+  float side=iW0.w, seed=iW1.z, hw=iW1.x, hh=iW1.y, v=iW0.z, fin=-1., tOpen=1e9, rn=.5, mint=0.;
+  bool stem=iW0.x>90.;
+  vec3 P,T,N;
+  if(stem){
+    float s=iW0.y, a=iW0.z*6.2831853; v=s;
+    vec3 d=vec3(cos(a),0.,sin(a));
+    P=vec3(.3*sin(1.5707963*s),uH*s,0.)+d*(stemR(s)+.006); N=d; T=vec3(0.,1.,0.); mint=1.;
+  } else {
+    loadPart(int(iW0.x+.5));
+    vec2 uv=iW0.yz;
+    P=surf(uv,0.); vec3 pu=surf(uv+vec2(.03,0.),0.)-P, pv=surf(uv+vec2(0.,.03),0.)-P;
+    P+= gShape<1.5 ? uHead : vec3(E.x,0.,0.);
+    T=normalize(pu); N=normalize(cross(pu,pv));
+    hw*=gWm; fin=E.y; tOpen=B.z; rn=A.w/4.; mint=gShape>.5?1.:0.;
+  }
+  vec3 Bv=cross(N,T);
+  float f=clamp((uTime-iW1.w)/1.7,0.,1.), e=1.-pow(1.-f,3.);
+  vec3 st=vec3(0.,1.6,0.)+(vec3(hs(seed*1.3),hs(seed*2.7),hs(seed*3.9))*2.-1.)*vec3(5.,3.6,5.);
+  st+=vec3(sin(uTime*.5+seed*40.),cos(uTime*.4+seed*30.),sin(uTime*.45+seed*20.))*.22;
+  vec3 pos=mix(st,P,e);
+  float sw=(1.-e)*(1.-e)*(2.5+seed*3.), cs=cos(sw), sn=sin(sw);
+  pos.xz=mat2(cs,sn,-sn,cs)*pos.xz;
+  float sp=(1.-e)*(seed*8.-4.);
+  vec3 Tr=T*cos(sp)+Bv*sin(sp), Br=Bv*cos(sp)-T*sin(sp);
+  bool cull=false;
+  if(f>.999){ if(side*dot(N,uCam-P)<0.) cull=true; } else if(side<0.) cull=true;
+  float cx=aC.x*(side>0.?1.:-1.);
+  vec3 Wp=pos+N*side*.006*e+Tr*cx*hw+Br*aC.y*hh;
+  gl_Position=cull?vec4(2.,2.,2.,1.):uVP*vec4(Wp,1.);
+  // which phrase: a slow mix of all languages, then a scramble, then the petal's own language
+  float id=floor(fract(seed*91.7+floor(uTime*.2+seed*5.)*.37)*${NPH}.);
+  float tRes=fin>=0.?tOpen+1.3+seed*1.6:1e9, res=0.;
+  if(uTime>tRes-.9){
+    if(uTime<tRes) id=floor(fract(sin(floor(uTime*16.)+seed*50.)*43758.5453)*${NPH}.);
+    else { id=fin; res=exp(-(uTime-tRes)*2.2); }
+  }
+  vTex=vec2(aC.x*.5+.5,(id+.5-aC.y*.5)/${NPH}.);
+  vec3 V=normalize(uCam-P);
+  float lit=.55+.45*(dot(N*side,normalize(vec3(.5,.9,.6)))*.5+.5);
+  float rim=pow(1.-abs(dot(N,V)),2.);
+  float ao=stem?1.:mix(.45,1.,smoothstep(0.,.5,v))*mix(.8,1.,rn);
+  vec3 base=mint>.5?vec3(.62,.98,.72):mix(vec3(1.,.5,.76),vec3(1.,.93,.97),hs(seed*5.1)*.7+rn*.25);
+  float fl=exp(-pow((f-.93)*10.,2.));
+  float foc=(!stem&&abs(iW0.x-uFocus)<.5)?1.:0.;
+  float fm=uFocus<0.?1.:mix(.4,1.8,foc);
+  vCol=base*(lit*ao+rim*.6)*fm+vec3(1.,.8,.9)*(fl*.9+res*1.1);
+  vAl=.28+.72*e;
+}`;
+const FS_WORD = `#version 300 es
+precision highp float;
+in vec2 vTex; in vec3 vCol; in float vAl; uniform sampler2D uAtlas; out vec4 o;
+void main(){
+  float a=texture(uAtlas,vTex).a, g=textureLod(uAtlas,vTex,2.2).a;
+  float al=clamp(a+g*.35,0.,1.)*vAl;
+  if(al<.01) discard;
+  o=vec4(vCol*al,al);
+}`;
 const VS_FLOOR = `#version 300 es
 precision highp float;
 layout(location=0) in vec2 aP; uniform mat4 uVP; out vec2 vP;
@@ -264,137 +274,154 @@ void main(){
 /* ---------------- GL setup ---------------- */
 const canvas = $('#gl');
 const gl = canvas.getContext('webgl2', {antialias:true, alpha:true, premultipliedAlpha:true, powerPreference:'high-performance'});
-if (!gl){ $('#loader').innerHTML = '<p>This page needs WebGL 2 to grow the rose. Try a recent Chrome, Safari or Firefox.</p>'; return; }
+if (!gl){ $('#loader').innerHTML = '<p>This page needs WebGL 2. Try a recent Chrome, Safari or Firefox.</p>'; return; }
+if (!gl.getExtension('EXT_color_buffer_float')) { /* only needed for rendering to float; sampling works without */ }
 
 function prog(vs, fs){
   const mk = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; };
   const p = gl.createProgram(); gl.attachShader(p, mk(gl.VERTEX_SHADER, vs)); gl.attachShader(p, mk(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
   if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(p));
-  const cache = {}; p.u = n => cache[n] || (cache[n] = gl.getUniformLocation(p, n)); return p;
+  const c = {}; p.u = n => c[n] || (c[n] = gl.getUniformLocation(p, n)); return p;
 }
-const pPetal = prog(VS_PETAL, FS_PETAL), pStem = prog(VS_STEM, FS_STEM), pFloor = prog(VS_FLOOR, FS_FLOOR), pPart = prog(VS_PART, FS_PART);
+const pBack = prog(VS_BACK, FS_BACK), pStemB = prog(VS_STEMB, FS_STEMB), pWord = prog(VS_WORD, FS_WORD), pFloor = prog(VS_FLOOR, FS_FLOOR), pPart = prog(VS_PART, FS_PART);
 
-/* petal grid */
-const NU = 30, NV = 40;
-const gridV = [];
-for (let j=0;j<=NV;j++) for (let i=0;i<=NU;i++) gridV.push(-1 + 2*i/NU, j/NV);
-const gridI = [];
-for (let j=0;j<NV;j++) for (let i=0;i<NU;i++){ const a = j*(NU+1)+i, b = a+1, c = a+NU+1, d = c+1; gridI.push(a,b,c, b,d,c); }
-const vaoPetal = gl.createVertexArray(); gl.bindVertexArray(vaoPetal);
-let b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(gridV), gl.STATIC_DRAW);
-gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(gridI), gl.STATIC_DRAW);
-
-/* rose definition */
 function mulberry(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a>>>15, 1|a); t = t + Math.imul(t ^ t>>>7, 61|t) ^ t; return ((t ^ t>>>14) >>> 0) / 4294967296; }; }
-const rnd = mulberry(11);
+const rnd = mulberry(23);
 const radial = (L,a0,k,v) => Math.abs(k) < 1e-4 ? L*Math.sin(a0)*v : L*(Math.cos(a0)-Math.cos(a0+k*v))/k;
 function solveK(L,a0,r0,target){ let lo=-2.8, hi=-0.02; for (let i=0;i<50;i++){ const m=(lo+hi)/2; if (r0+radial(L,a0,m,1)-target > 0) hi=m; else lo=m; } return (lo+hi)/2; }
+const wprofJS = (shape, v) => {
+  v = clamp(v,0,1);
+  if (shape === 0){ const s = Math.max(Math.sin(Math.PI*Math.pow(v,1.35)),0); return Math.pow(s,.45)*(.25+.75*ss(0,.5,v)); }
+  if (shape === 1) return Math.pow(1-v,.85)*ss(0,.1,v);
+  return Math.pow(Math.max(Math.sin(Math.PI*Math.pow(v,.8)),0),.85);
+};
 
-const H = 2.6;
+/* ---------------- the rose, as data ---------------- */
+const H = 2.6, T_BLOOM = 10.5, STEP = .7;      // stem height, bloom start, seconds between petals opening
+const T_RESOLVED = T_BLOOM + (NPET-1)*STEP + 2.9 + 1.6;
+const HW = .165, HH = .033;                     // half size of one word sprite (5:1)
 const RINGS = [
-  {n:3,L:.80,W:.22,r0:.035,S:[.55,.10,3.0],F:[.05,-.35,5.0],rip:0,  tipR:.012,a0B:.08},
-  {n:4,L:.98,W:.30,r0:.060,S:[.80,.12,2.2],F:[.22,-.55,3.0],rip:.1, tipR:.020,a0B:.12},
-  {n:5,L:1.15,W:.38,r0:.085,S:[1.0,.15,1.6],F:[.45,-.30,2.0],rip:.3,tipR:.030,a0B:.17},
-  {n:6,L:1.30,W:.45,r0:.110,S:[1.15,.2,1.2],F:[.75,.10,1.5],rip:.6, tipR:.040,a0B:.22},
-  {n:7,L:1.42,W:.50,r0:.135,S:[1.3,.25,.9], F:[.98,.42,1.1],rip:1.0,tipR:.050,a0B:.27}
+  {n:2,L:.80,W:.24,r0:.035,F:[.05,-.35,5.0],rip:0,  tipR:.012,a0B:.08},
+  {n:3,L:.98,W:.32,r0:.060,F:[.22,-.55,3.0],rip:.1, tipR:.020,a0B:.12},
+  {n:4,L:1.15,W:.40,r0:.085,F:[.45,-.30,2.0],rip:.3,tipR:.030,a0B:.17},
+  {n:5,L:1.30,W:.47,r0:.110,F:[.75,.10,1.5],rip:.6, tipR:.040,a0B:.22},
+  {n:6,L:1.42,W:.52,r0:.135,F:[.98,.42,1.1],rip:1.0,tipR:.050,a0B:.27}
 ];
-const inst = [];
-const push = (A,B,C,D,E) => inst.push(...A,...B,...C,...D,...E);
+const parts = []; // {A,B,C,D,E, L,W,shape, d0 (word delay base), minDelay}
 let pi = 0;
 RINGS.forEach((R,ri) => {
   for (let j=0;j<R.n;j++){
-    const i = pi++;
+    const i = pi++, k = NPET-1-i;                       // k = opening order, outer petals first
     const phi = ri*.95 + j*2*Math.PI/R.n + (rnd()-.5)*.18;
     const L = R.L*(.95+rnd()*.1), W = R.W*(.94+rnd()*.12);
     const r0 = R.r0 + (j%2 ? .012 : -.004);
-    const a0B = R.a0B + (rnd()-.5)*.04;
-    const kB = solveK(L,a0B,r0,R.tipR);
-    const rm = r0 + radial(L,a0B,kB,.5);
-    const cupB = clamp(.5/Math.max(rm,.07)*.9, 1, 5.5);
-    const S = [R.S[0]+(rnd()-.5)*.1, R.S[1], R.S[2]];
+    const a0B = R.a0B + (rnd()-.5)*.04, kB = solveK(L,a0B,r0,R.tipR);
+    const rm = r0 + radial(L,a0B,kB,.5), cupB = clamp(.5/Math.max(rm,.07)*.9, 1, 5.5);
     const F = [R.F[0]+(rnd()-.5)*.1, R.F[1]+(rnd()-.5)*.06, R.F[2]];
-    push([phi,r0,.03,ri],[L,W,2.3+i*.13,i],[S[0],S[1],S[2],0],[a0B,kB,cupB,.25+.45*(1-ri/4)],[F[0],F[1],F[2],R.rip]);
+    parts.push({A:[phi,r0,.03,ri],B:[L,W,T_BLOOM+k*STEP,0],C:[a0B,kB,cupB,.25+.45*(1-ri/4)],D:[F[0],F[1],F[2],R.rip],E:[0,k,0,0],L,W,shape:0,ring:ri,k});
   }
 });
-for (let j=0;j<5;j++){ // sepals
-  push([j*2*Math.PI/5+.3,.10,-.02,4],[.85,.12,2.0+j*.1,-1],[1.3,.2,.4,1],[.3,.3,.4,0],[2.0,.3,.4,0]);
-}
-[[.36,.5],[.55,3.9]].forEach(([s,phi],k) => { // leaves
-  push([phi,.05,H*s,4],[1.2,.34,.9+k*.5,-1],[1.0,.5,.6,2],[1.0,.5,.6,.3*Math.sin(Math.PI/2*s)],[1.0,.5,.6,0]);
+for (let j=0;j<5;j++) parts.push({A:[j*2*Math.PI/5+.3,.10,-.02,4],B:[.85,.12,T_BLOOM-.3+j*.08,1],C:[.3,.3,.4,0],D:[2.0,.3,.4,0],E:[0,-1,0,0],L:.85,W:.12,shape:1,ring:4,j});
+[[.36,.5],[.55,3.9]].forEach(([s,phi],j) => parts.push({A:[phi,.05,H*s,4],B:[1.2,.34,1e9,2],C:[1.0,.5,.6,0],D:[1.0,.5,.6,0],E:[.3*Math.sin(Math.PI/2*s),-1,0,0],L:1.2,W:.34,shape:2,ring:4,j}));
+const NPARTS = parts.length;
+
+/* words: part, u, v, side | halfW, halfH, seed, delay */
+const words = [];
+parts.forEach((P,pidx) => {
+  let minD = 1e9;
+  for (let v=.09; v<=.96; v += 2*HH/P.L){
+    const width = 2*P.W*wprofJS(P.shape,v)*.92;
+    if (width < .12) continue;
+    const n = Math.max(1, Math.round(width/(2*HW))), hw = Math.min(HW, width/n/2);
+    for (let c=0;c<n;c++){
+      const u = n === 1 ? 0 : ((c+.5)/n*2-1)*.92, seed = rnd();
+      const d = P.shape === 0 ? 3.6 + P.ring*.55 + v*.6 + rnd()*.5
+              : P.shape === 1 ? 3.2 + P.j*.08 + v*.5 + rnd()*.3
+              : 1.0 + P.j*.5 + v*.8 + rnd()*.3;
+      minD = Math.min(minD, d);
+      words.push(pidx,u,v,1, hw,HH,seed,d, pidx,u,v,-1, hw,HH,seed,d);
+    }
+  }
+  P.E[2] = minD + .8;
 });
-const nInst = inst.length/20;
-const bi = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bi); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(inst), gl.STATIC_DRAW);
-for (let a=0;a<5;a++){ gl.enableVertexAttribArray(1+a); gl.vertexAttribPointer(1+a,4,gl.FLOAT,false,80,a*16); gl.vertexAttribDivisor(1+a,1); }
+for (let s=.02; s<.93; s += 2*HW/H){            // stem: words run up the stem, five around
+  for (let a=0;a<5;a++){ const seed = rnd(); words.push(99,s,(a+.5)/5,1, HW,HH,seed,.2+s*2.6+rnd()*.35); }
+}
+const nWords = words.length/8 - 0;               // counting stride below
+const wordCount = words.length/8;
 
-/* stem */
-const NS = 64, NA = 12, stemV = [], stemI = [];
-for (let s=0;s<=NS;s++) for (let a=0;a<NA;a++) stemV.push(s/NS, a/NA*Math.PI*2);
-for (let s=0;s<NS;s++) for (let a=0;a<NA;a++){ const a0=s*NA+a, a1=s*NA+(a+1)%NA, b0=(s+1)*NA+a, b1=(s+1)*NA+(a+1)%NA; stemI.push(a0,a1,b0, a1,b1,b0); }
+/* part texture */
+const pdata = new Float32Array(5*4*NPARTS);
+parts.forEach((P,i) => ['A','B','C','D','E'].forEach((key,x) => pdata.set(P[key], (i*5+x)*4)));
+const partTex = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, partTex);
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,5,NPARTS,0,gl.RGBA,gl.FLOAT,pdata);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+
+/* backing surface grid (instanced per part) */
+const NU = 24, NV = 32, gv = [], gi = [];
+for (let j=0;j<=NV;j++) for (let i=0;i<=NU;i++) gv.push(-1+2*i/NU, j/NV);
+for (let j=0;j<NV;j++) for (let i=0;i<NU;i++){ const a=j*(NU+1)+i, b=a+1, c=a+NU+1, d=c+1; gi.push(a,b,c,b,d,c); }
+const vaoBack = gl.createVertexArray(); gl.bindVertexArray(vaoBack);
+let bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(gv),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+bf = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(gi),gl.STATIC_DRAW);
+
+/* stem tube */
+const NS = 64, NA = 12, sv = [], si = [];
+for (let s=0;s<=NS;s++) for (let a=0;a<NA;a++) sv.push(s/NS, a/NA*Math.PI*2);
+for (let s=0;s<NS;s++) for (let a=0;a<NA;a++){ const a0=s*NA+a, a1=s*NA+(a+1)%NA, b0=(s+1)*NA+a, b1=(s+1)*NA+(a+1)%NA; si.push(a0,a1,b0,a1,b1,b0); }
 const vaoStem = gl.createVertexArray(); gl.bindVertexArray(vaoStem);
-b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(stemV), gl.STATIC_DRAW);
+bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(sv),gl.STATIC_DRAW);
 gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-const ib2 = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib2); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(stemI), gl.STATIC_DRAW);
+bf = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(si),gl.STATIC_DRAW);
 
-/* floor */
+/* word quads */
+const vaoWord = gl.createVertexArray(); gl.bindVertexArray(vaoWord);
+bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(words),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1,4,gl.FLOAT,false,32,0); gl.vertexAttribDivisor(1,1);
+gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2,4,gl.FLOAT,false,32,16); gl.vertexAttribDivisor(2,1);
+bf = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array([0,1,2,1,3,2]),gl.STATIC_DRAW);
+
+/* floor + dust */
 const vaoFloor = gl.createVertexArray(); gl.bindVertexArray(vaoFloor);
-b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-6,-6, 6,-6, -6,6, 6,6]), gl.STATIC_DRAW);
+bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-6,-6,6,-6,-6,6,6,6]),gl.STATIC_DRAW);
 gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-
-/* particles */
-const NP = 450, pd = new Float32Array(NP*4); const pr = mulberry(5);
-for (let i=0;i<NP*4;i++) pd[i] = pr();
-const vaoPart = gl.createVertexArray(); gl.bindVertexArray(vaoPart);
-b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, pd, gl.STATIC_DRAW);
+const NP = 250, pd = new Float32Array(NP*4), prn = mulberry(5); for (let i=0;i<pd.length;i++) pd[i] = prn();
+const vaoDust = gl.createVertexArray(); gl.bindVertexArray(vaoDust);
+bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bf); gl.bufferData(gl.ARRAY_BUFFER,pd,gl.STATIC_DRAW);
 gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,4,gl.FLOAT,false,0,0);
 gl.bindVertexArray(null);
 
-/* ---------------- text atlas: 25 petals x 4 phrases ---------------- */
-const TW = 512, TH = 640;
-const wpJS = v => { v = clamp(v,0,1); const s = Math.max(Math.sin(Math.PI*Math.pow(v,1.35)),0); return Math.pow(s,.45)*(.25+.75*ss(0,.5,v)); };
+/* ---------------- phrase atlas: one row per phrase ---------------- */
+const AW = 320, AH = 64;
+let atlas = null;
 function buildAtlas(){
-  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex);
-  const levels = Math.floor(Math.log2(TH)) + 1;
-  gl.texStorage3D(gl.TEXTURE_2D_ARRAY, levels, gl.RGBA8, TW, TH, 25);
-  const cv = document.createElement('canvas'); cv.width = TW; cv.height = TH;
-  const ctx = cv.getContext('2d');
-  const petalDefs = []; // L,W per petal index
-  for (let k=0;k<25;k++){ const o = k*20; petalDefs.push([inst[o+4], inst[o+5]]); }
-  for (let p=0;p<25;p++){
-    const g = 24 - p, ids = [g, g+25, g+50, g+75];
-    const [L,W] = petalDefs[p], sx = L/(2.5*W);
-    ctx.clearRect(0,0,TW,TH);
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
-    [.27,.43,.59,.75].forEach((v,j) => {
-      const id = ids[j], text = LANGS[id][1], fam = FAMS[id];
-      const maxW = wpJS(v)*TW*.74;
-      let size = 58;
-      ctx.font = '500 ' + size + 'px "' + fam + '", "Noto Serif", serif';
-      const w = ctx.measureText(text).width*sx;
-      if (w > maxW) size = Math.max(13, size*maxW/w);
-      ctx.font = '500 ' + size + 'px "' + fam + '", "Noto Serif", serif';
-      ctx.direction = /[֐-ۿ]/.test(text) ? 'rtl' : 'ltr';
-      ctx.save(); ctx.translate(TW/2, (1-v)*TH); ctx.scale(sx,1); ctx.fillText(text, 0, 0); ctx.restore();
-    });
-    gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0,0,p, TW,TH,1, gl.RGBA, gl.UNSIGNED_BYTE, cv);
-  }
-  gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
-  gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const cv = document.createElement('canvas'); cv.width = AW; cv.height = AH*NPH;
+  const ctx = cv.getContext('2d'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
+  LANGS.forEach(([n,t],i) => {
+    const font = s => '500 ' + s + 'px "' + FAMS[i] + '", "Noto Serif", serif';
+    let size = 40; ctx.font = font(size);
+    const w = ctx.measureText(t).width; if (w > 300) size = Math.max(13, size*300/w);
+    ctx.font = font(size); ctx.direction = /[֐-ۿ]/.test(t) ? 'rtl' : 'ltr';
+    ctx.fillText(t, AW/2, i*AH + AH/2 + 2);
+  });
+  atlas = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, atlas);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   const an = gl.getExtension('EXT_texture_filter_anisotropic');
-  if (an) gl.texParameterf(gl.TEXTURE_2D_ARRAY, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
-  return tex;
+  if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
 }
 
-/* ---------------- timeline, camera, UI ---------------- */
-const T_BUD = 8.2, T_BUD_END = 10.8, T_BLOOM = 12, T_BLOOM_END = 22;
-let t = 0, az = .5, el = .22, zoom = 1, userEl = false, dragging = false, ready = false;
-let tickIdx = 0, tickClock = 0, tickShown = -1;
+/* ---------------- state, camera, UI ---------------- */
+const AZ0 = .5, EL0 = .22;
+let t = 0, az = AZ0, el = EL0, zoom = 1, userEl = false, dragging = false, ready = false;
+let auto = !reduceMotion, focus = -1, azTarget = null, lastStage = '';
 const dpr0 = Math.min(window.devicePixelRatio || 1, 2);
 let W = 0, Hh = 0, dpr = dpr0;
-
 function resize(){
   const w = innerWidth, h = innerHeight;
   dpr = Math.min(dpr0, Math.sqrt(3.2e6/Math.max(1,w*h)));
@@ -403,94 +430,109 @@ function resize(){
 addEventListener('resize', resize); resize();
 
 const pointers = new Map(); let pinch = 0;
-canvas.addEventListener('pointerdown', e => { pointers.set(e.pointerId,{x:e.clientX,y:e.clientY}); canvas.setPointerCapture(e.pointerId); dragging = true; if (pointers.size === 2){ const [a,b2] = [...pointers.values()]; pinch = Math.hypot(a.x-b2.x,a.y-b2.y); } });
+canvas.addEventListener('pointerdown', e => { pointers.set(e.pointerId,{x:e.clientX,y:e.clientY}); canvas.setPointerCapture(e.pointerId); dragging = true; azTarget = null; if (pointers.size === 2){ const [a,b] = [...pointers.values()]; pinch = Math.hypot(a.x-b.x,a.y-b.y); } });
 canvas.addEventListener('pointermove', e => {
   const p = pointers.get(e.pointerId); if (!p) return;
   const dx = e.clientX-p.x, dy = e.clientY-p.y; p.x = e.clientX; p.y = e.clientY;
-  if (pointers.size === 1){ az -= dx*.006; el = clamp(el + dy*.004, -.15, 1.25); userEl = true; }
-  else if (pointers.size === 2){ const [a,b2] = [...pointers.values()]; const d = Math.hypot(a.x-b2.x,a.y-b2.y); if (pinch) zoom = clamp(zoom*pinch/d, .55, 1.8); pinch = d; }
+  if (pointers.size === 1){ az -= dx*.006; el = clamp(el + dy*.004, -.3, 1.4); userEl = true; }
+  else if (pointers.size === 2){ const [a,b] = [...pointers.values()]; const d = Math.hypot(a.x-b.x,a.y-b.y); if (pinch) zoom = clamp(zoom*pinch/d, .3, 2.2); pinch = d; }
 });
 const endPtr = e => { pointers.delete(e.pointerId); if (!pointers.size) dragging = false; pinch = 0; };
 canvas.addEventListener('pointerup', endPtr); canvas.addEventListener('pointercancel', endPtr);
-canvas.addEventListener('wheel', e => { e.preventDefault(); zoom = clamp(zoom*Math.exp(e.deltaY*.001), .55, 1.8); }, {passive:false});
+canvas.addEventListener('wheel', e => { e.preventDefault(); zoom = clamp(zoom*Math.exp(e.deltaY*.001), .3, 2.2); }, {passive:false});
 
-const chips = [...document.querySelectorAll('[data-seek]')];
-function seek(s){ t = s; }
-chips.forEach(c => c.addEventListener('click', () => seek(parseFloat(c.dataset.seek))));
-$('#replay').addEventListener('click', () => { t = 0; tickIdx = 0; tickClock = 0; tickShown = -1; });
-window.rose = { seek, get t(){ return t; } };
+const autoBtn = $('#auto');
+autoBtn.setAttribute('aria-pressed', String(auto));
+autoBtn.addEventListener('click', () => { auto = !auto; autoBtn.setAttribute('aria-pressed', String(auto)); });
+$('#reset').addEventListener('click', () => { az = AZ0; el = EL0; zoom = 1; userEl = false; azTarget = null; setFocus(-1); });
+$('#replay').addEventListener('click', () => { t = 0; setFocus(-1); lastStage = ''; chipEls.forEach(c => c.classList.remove('on')); $('#langs').classList.remove('show'); });
+window.rose = { seek: s => { t = s; }, get t(){ return t; }, words: wordCount, parts: NPARTS };
 
-function setStage(){
-  const s = t < T_BUD ? 0 : t < T_BLOOM ? 1 : 2;
-  chips.forEach((c,i) => c.setAttribute('aria-pressed', String(i === s)));
+/* language chips: one per petal, in the order the petals open */
+const chipsBox = $('#langs'), chipEls = [];
+for (let k=0;k<NPET;k++){
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = LANGS[k][0]; b.setAttribute('aria-pressed','false');
+  b.addEventListener('click', () => setFocus(focus === k ? -1 : k));
+  chipsBox.appendChild(b); chipEls.push(b);
 }
-function showTick(i){
-  const box = $('#tick'); box.classList.add('swap');
-  setTimeout(() => {
-    $('#n').textContent = i+1; $('#lang').textContent = LANGS[i][0];
-    const ph = $('#phrase'); ph.textContent = LANGS[i][1];
-    ph.style.fontFamily = '"' + FAMS[i] + '", "Noto Serif", serif';
-    ph.dir = /[֐-ۿ]/.test(LANGS[i][1]) ? 'rtl' : 'ltr';
-    box.classList.remove('swap');
-  }, 230);
+const partOfLang = k => parts.findIndex(P => P.shape === 0 && P.k === k);
+function setFocus(k){
+  focus = k;
+  chipEls.forEach((c,i) => c.setAttribute('aria-pressed', String(i === k)));
+  const cap = $('#cap');
+  if (k < 0){ cap.classList.add('off'); azTarget = null; return; }
+  const P = parts[partOfLang(k)];
+  $('#clang').textContent = LANGS[k][0];
+  const ph = $('#cphrase'); ph.textContent = LANGS[k][1]; ph.style.fontFamily = '"' + FAMS[k] + '", "Noto Serif", serif';
+  ph.dir = /[֐-ۿ]/.test(LANGS[k][1]) ? 'rtl' : 'ltr';
+  cap.classList.remove('off');
+  azTarget = Math.PI/2 - P.A[0];                     // swing the camera round to face that petal
 }
+function stageText(){
+  if (t < 3.4) return 'Words gather into a stem';
+  if (t < T_BLOOM) return 'A closed bud forms';
+  const open = clamp(Math.floor((t - T_BLOOM)/STEP) + 1, 0, NPET);
+  if (t < T_RESOLVED) return 'Petals open one by one: ' + open + ' of ' + NPET;
+  return 'Free view: drag to orbit, scroll to zoom, tap a language';
+}
+const angDiff = (a,b) => Math.atan2(Math.sin(a-b), Math.cos(a-b));
 
 /* ---------------- frame ---------------- */
-let tex = null, last = 0;
+let last = 0;
 function frame(now){
   requestAnimationFrame(frame);
   const dt = Math.min(.1, (now - last)/1000 || 0); last = now;
   if (!ready) return;
   t += dt;
-  if (t > 1.5){ tickClock += dt; if (tickClock > 2.6){ tickClock = 0; tickIdx = (tickIdx+1) % 100; } if (tickShown !== tickIdx){ tickShown = tickIdx; showTick(tickIdx); } }
-  setStage();
+  const st = stageText(); if (st !== lastStage){ lastStage = st; $('#stage').textContent = st; }
+  if (t > T_BLOOM) chipsBox.classList.add('show');
+  chipEls.forEach((c,k) => c.classList.toggle('on', t > T_BLOOM + k*STEP + 1.3 + 1.6));
 
-  const sg = 1 - Math.pow(1 - clamp(t/2.2,0,1), 3);
-  const head = [.3*Math.sin(Math.PI/2*sg), H*sg, 0];
-  const bud = clamp((t-T_BUD)/(T_BUD_END-T_BUD),0,1), bloom = clamp((t-T_BLOOM)/(T_BLOOM_END-T_BLOOM),0,1);
-
-  const a1 = ss(7, 10.5, t), a2 = ss(T_BLOOM, T_BLOOM_END, t);
-  const ty = 1.45 + (2.75-1.45)*a1 - .1*a2;
-  const asp = W/Hh;
-  let dist = (8 + (5 - 8)*a1 + .7*a2) * zoom * (asp < 1 ? Math.pow(1/asp,.6) : 1);
-  if (!dragging && !reduceMotion) az += dt*.14;
+  const a1 = ss(6, 10.5, t), a2 = ss(T_BLOOM, T_BLOOM + 14, t);
+  const ty = 1.85 + (2.75-1.85)*a1 - .1*a2, asp = W/Hh;
+  const dist = (8.6 + (5-8.6)*a1 + .8*a2) * zoom * (asp < 1 ? Math.pow(1/asp,.6) : 1);
+  if (azTarget !== null && !dragging) az += angDiff(azTarget, az)*Math.min(1, dt*3);
+  else if (auto && !dragging && focus < 0) az += dt*.16;
   if (!userEl) el += (.2 + .3*a2 - el)*Math.min(1, dt*1.5);
-  const tg = [head[0]*.5, ty, 0];
+  const head = [.3, H, 0], tg = [.15, ty, 0];
   const eye = [tg[0] + dist*Math.cos(el)*Math.sin(az), tg[1] + dist*Math.sin(el), dist*Math.cos(el)*Math.cos(az)];
   const vp = M.mul(M.persp(.62, asp, .1, 60), M.look(eye, tg, [0,1,0]));
 
   gl.viewport(0,0,canvas.width,canvas.height);
   gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.disable(gl.CULL_FACE);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, atlas);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, partTex);
 
-  // floor glow
   gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   gl.useProgram(pFloor); gl.uniformMatrix4fv(pFloor.u('uVP'), false, vp); gl.uniform1f(pFloor.u('uTime'), t);
   gl.bindVertexArray(vaoFloor); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-  // solid parts
-  gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
-  gl.useProgram(pStem); gl.uniformMatrix4fv(pStem.u('uVP'), false, vp); gl.uniform3fv(pStem.u('uCam'), eye);
-  gl.uniform1f(pStem.u('uGrow'), sg); gl.uniform1f(pStem.u('uH'), H);
-  gl.bindVertexArray(vaoStem); gl.drawElements(gl.TRIANGLES, stemI.length, gl.UNSIGNED_SHORT, 0);
+  gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.BLEND);
+  gl.useProgram(pStemB); gl.uniformMatrix4fv(pStemB.u('uVP'), false, vp); gl.uniform3fv(pStemB.u('uCam'), eye);
+  gl.uniform1f(pStemB.u('uTime'), t); gl.uniform1f(pStemB.u('uH'), H);
+  gl.bindVertexArray(vaoStem); gl.drawElements(gl.TRIANGLES, si.length, gl.UNSIGNED_SHORT, 0);
 
-  gl.useProgram(pPetal); gl.uniformMatrix4fv(pPetal.u('uVP'), false, vp); gl.uniform3fv(pPetal.u('uCam'), eye);
-  gl.uniform3fv(pPetal.u('uHead'), head); gl.uniform1f(pPetal.u('uTime'), t);
-  gl.uniform1f(pPetal.u('uBud'), bud); gl.uniform1f(pPetal.u('uBloom'), bloom);
-  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex); gl.uniform1i(pPetal.u('uTex'), 0);
-  gl.bindVertexArray(vaoPetal); gl.drawElementsInstanced(gl.TRIANGLES, gridI.length, gl.UNSIGNED_SHORT, 0, nInst);
+  gl.useProgram(pBack); gl.uniformMatrix4fv(pBack.u('uVP'), false, vp); gl.uniform3fv(pBack.u('uCam'), eye);
+  gl.uniform3fv(pBack.u('uHead'), head); gl.uniform1f(pBack.u('uTime'), t); gl.uniform1i(pBack.u('uPart'), 1);
+  gl.bindVertexArray(vaoBack); gl.drawElementsInstanced(gl.TRIANGLES, gi.length, gl.UNSIGNED_SHORT, 0, NPARTS);
 
-  // particles
   gl.enable(gl.BLEND); gl.depthMask(false);
+  gl.useProgram(pWord); gl.uniformMatrix4fv(pWord.u('uVP'), false, vp); gl.uniform3fv(pWord.u('uCam'), eye);
+  gl.uniform3fv(pWord.u('uHead'), head); gl.uniform1f(pWord.u('uTime'), t); gl.uniform1f(pWord.u('uH'), H);
+  gl.uniform1f(pWord.u('uFocus'), focus < 0 ? -1 : partOfLang(focus));
+  gl.uniform1i(pWord.u('uPart'), 1); gl.uniform1i(pWord.u('uAtlas'), 0);
+  gl.bindVertexArray(vaoWord); gl.drawElementsInstanced(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0, wordCount);
+
   gl.useProgram(pPart); gl.uniformMatrix4fv(pPart.u('uVP'), false, vp);
   gl.uniform1f(pPart.u('uTime'), reduceMotion ? t*.3 : t); gl.uniform1f(pPart.u('uPx'), 5*dpr);
-  gl.bindVertexArray(vaoPart); gl.drawArrays(gl.POINTS, 0, NP);
+  gl.bindVertexArray(vaoDust); gl.drawArrays(gl.POINTS, 0, NP);
   gl.depthMask(true);
 }
 
 (async () => {
   await loadFonts();
-  tex = buildAtlas();
+  buildAtlas();
   ready = true;
   $('#loader').classList.add('done');
 })();
